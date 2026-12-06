@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="A cinematic retro-classic and dark academia birthday surprise for Ankush Gowda. Celebrating friendship, memories, and stories.">
+  <title>A Little Universe Made Just for You | Happy Birthday, Ankuuu!</title>
+
+  <!-- Google Fonts for Dark Academia & Retro Aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Caveat:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.handleImageFallback = function (imgElement, index) {
+      if (imgElement) imgElement.style.display = 'none';
+      var fallback = document.getElementById('fallback-photo-' + index);
+      if (fallback) fallback.style.display = 'flex';
+    };
+    window.handleVideoFallback = function (videoElement, index) {
+      if (!videoElement) {
+        var videos = document.querySelectorAll('.gallery-video');
+        if (videos && videos[index - 1]) videoElement = videos[index - 1];
+      }
+      if (videoElement) videoElement.style.display = 'none';
+      var fallback = document.getElementById('fallback-video-' + index);
+      if (fallback) fallback.style.display = 'flex';
+    };
+  </script>
+</head>
+
+<body class="loading-active">
+
+  <!-- Ambient Golden Dust / Starlight Particle Canvas -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Audio Elements (Central Controller Coordinates These) -->
+  <audio id="bgAudio" preload="auto" loop src="assets/background-music.mp3">
+    <source src="assets/background-music.mp3" type="audio/mpeg">
+    <source src="assets/background-music.mp3.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="bekararAudio" preload="metadata" src="assets/bekarar.mp3">
+    <source src="assets/bekarar.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ================================================================= -->
+  <!-- 1. CINEMATIC OPENING OVERLAY (ANTIQUE BOOK EXPERIENCE) -->
+  <!-- ================================================================= -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true"
+    aria-label="Birthday Surprise Introduction">
+    <div class="intro-backdrop"></div>
+
+    <div class="intro-content">
+      <!-- 3D Antique Book Container -->
+      <div class="book-container" id="bookContainer">
+        <div class="antique-book" id="antiqueBook">
+          <!-- Book Front Cover -->
+          <div class="book-cover front-cover">
+            <div class="book-leather-texture">
+              <div class="gold-embossed-border">
+                <div class="corner-ornament top-left"></div>
+                <div class="corner-ornament top-right"></div>
+                <div class="corner-ornament bottom-left"></div>
+                <div class="corner-ornament bottom-right"></div>
+
+                <div class="book-spine-emboss"></div>
+
+                <div class="book-cover-inner">
+                  <div class="vintage-crest">✦ ⚜ ✦</div>
+                  <p class="subtitle-script typewriter-sub" id="typewriterSubtitle">A Little Universe Made Just for You
+                  </p>
+                  <h1 class="book-title-gold">ANKUSH GOWDA</h1>
+                  <div class="gold-divider"><span>❦</span></div>
+                  <p class="book-date-sub">DECEMBER VI</p>
+                  <p class="quote-intro" id="introQuoteText">“Some people become memories. Some become a part of our
+                    story.”</p>
+
+                  <div class="book-action-wrap">
+                    <button id="openBookBtn" class="btn-vintage-gold" aria-label="Open your birthday surprise">
+                      <span class="btn-text">Open Your Birthday Surprise</span>
+                      <span class="btn-shimmer"></span>
+                    </button>
+                  </div>
+
+                  <div class="audio-opt-in-wrap">
+                    <label class="sound-toggle-label" for="soundConsentCheckbox">
+                      <input type="checkbox" id="soundConsentCheckbox" checked>
+                      <span class="custom-checkbox"></span>
+                      <span class="toggle-text">Enable gentle background music for the full experience ♫</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Book Spine & Pages Edge -->
+          <div class="book-pages-edge"></div>
+          <div class="book-back-cover"></div>
+        </div>
+      </div>
+
+      <!-- Skip Intro Control -->
+      <button id="skipIntroBtn" class="btn-skip-intro" aria-label="Skip opening animation">
+        Skip Intro ↷
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- FLOATING PERSISTENT CONTROLS (NAVBAR & MUSIC PILL) -->
+  <!-- ================================================================= -->
+  <header class="main-nav-bar" id="mainNavBar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-crest">✦</span>
+        <span class="brand-name">Ankush Gowda</span>
+        <span class="brand-tag">Dec 6</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#countdown" class="nav-link">Countdown</a>
+        <a href="#scrapbook" class="nav-link">Scrapbook (8)</a>
+        <a href="#cinema" class="nav-link">Cinema (9)</a>
+        <a href="#bekarar" class="nav-link">Bekarar</a>
+        <a href="#poetry" class="nav-link">Poetry</a>
+        <a href="#letter" class="nav-link">The Letter</a>
+        <a href="#quiz" class="nav-link">Quiz</a>
+        <a href="#surprise" class="nav-link highlight-link">Surprise ✦</a>
+      </nav>
+
+      <!-- Central Floating Audio Controller Pill -->
+      <div class="audio-dock" id="audioDock" aria-label="Background Music Controller">
+        <button id="bgMusicToggleBtn" class="btn-music-dock" aria-label="Toggle background music"
+          title="Toggle background music">
+          <div class="equalizer-bars" id="dockEqualizer">
+            <span class="eq-bar bar-1"></span>
+            <span class="eq-bar bar-2"></span>
+            <span class="eq-bar bar-3"></span>
+            <span class="eq-bar bar-4"></span>
+          </div>
+          <span class="music-dock-label" id="musicDockStatus">Music: Off</span>
+        </button>
+        <button id="bgMuteToggleBtn" class="btn-mute-dock" aria-label="Mute or unmute music" title="Mute/Unmute">
+          <span id="dockVolumeIcon">🔊</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Hamburger -->
+      <button id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Open Navigation Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Notification Banner for Autoplay Unblock (Shows if needed) -->
+  <div id="audioAlertBanner" class="audio-alert-banner" role="alert" style="display: none;">
+    <span>🎵 Tap here to begin background music</span>
+    <button id="unmuteAlertBtn" class="btn-alert-play">Play Music</button>
+    <button id="closeAlertBtn" class="btn-alert-close" aria-label="Dismiss">✕</button>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- MAIN CONTENT CONTAINER -->
+  <!-- ================================================================= -->
+  <main id="mainSite" class="main-site">
+
+    <!-- =============================================================== -->
+    <!-- SECTION 1: HERO & LIVE BIRTHDAY COUNTDOWN -->
+    <!-- =============================================================== -->
+    <section id="hero" class="section hero-section">
+      <div class="section-container hero-grid">
+
+        <div class="hero-header-card reveal-on-scroll">
+          <div class="ornate-tag">A Celebration of Friendship & Stories</div>
+          <h1 class="hero-title">Happy Birthday, <span class="gold-gradient-text">Ankuuu!</span></h1>
+          <p class="hero-subtitle">
+            To one of the finest souls, a keeper of unspoken understandings, shared caffeine triumphs, and unforgettable
+            journeys.
+          </p>
+          <div class="vintage-separator">
+            <span class="line"></span>
+            <span class="diamond">❦</span>
+            <span class="line"></span>
+          </div>
+        </div>
+
+        <!-- Live Countdown Component to December 6 -->
+        <div id="countdown" class="countdown-card reveal-on-scroll">
+          <div class="card-ornament top-ornament"></div>
+
+          <h2 class="countdown-heading" id="countdownHeading">Counting Down to December 6</h2>
+          <p class="countdown-subtext" id="countdownSubtext">The universe is marking the seconds until our favorite day
+          </p>
+
+          <!-- Today Is Birthday Banner (Dynamic) -->
+          <div id="todayBirthdayBanner" class="today-birthday-banner" style="display: none;">
+            <div class="celebration-sparkle">✦ 🎂 ✦</div>
+            <h3>TODAY IS THE DAY!</h3>
+            <p>Happy Birthday, Ankush! May your day be filled with endless smiles, great moments, and peaceful joys!</p>
+          </div>
+
+          <!-- Countdown Timer Display -->
+          <div class="timer-grid" id="timerGrid" aria-live="polite">
+            <div class="timer-unit">
+              <div class="unit-box">
+                <span class="unit-number" id="countDays">00</span>
+              </div>
+              <span class="unit-label">Days</span>
+            </div>
+            <div class="timer-divider">:</div>
+            <div class="timer-unit">
+              <div class="unit-box">
+                <span class="unit-number" id="countHours">00</span>
+              </div>
+              <span class="unit-label">Hours</span>
+            </div>
+            <div class="timer-divider">:</div>
+            <div class="timer-unit">
+              <div class="unit-box">
+                <span class="unit-number" id="countMinutes">00</span>
+              </div>
+              <span class="unit-label">Minutes</span>
+            </div>
+            <div class="timer-divider">:</div>
+            <div class="timer-unit">
+              <div class="unit-box">
+                <span class="unit-number" id="countSeconds">00</span>
+              </div>
+              <span class="unit-label">Seconds</span>
+            </div>
+          </div>
+
+          <div class="countdown-footer-note">
+            <span class="clock-icon">⏳</span>
+            <span id="countdownTargetYearNote">Calculating the next upcoming December 6th...</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ANKUSH'S VINTAGE EDITORIAL PORTRAIT GALLERY -->
+    <section id="ankush-portrait" class="section ankush-portrait-section">
+      <div class="section-container">
+
+        <div class="portrait-content reveal-on-scroll">
+          <span class="section-kicker">A Person Worth Celebrating</span>
+          <h2 class="section-title">The Boy Behind a Thousand Memories</h2>
+
+          <div class="ankush-editorial-gallery">
+
+            <!-- Large Featured Portrait -->
+            <div class="ankush-featured-photo">
+              <img src="assets/Ank1.jpg" alt="Ankush portrait 1">
+            </div>
+
+            <!-- Four Medium Portraits -->
+            <div class="ankush-side-photos">
+              <div class="ankush-photo-card">
+                <img src="assets/Ank2.jpg" alt="Ankush portrait 2">
+              </div>
+              <div class="ankush-photo-card">
+                <img src="assets/Ank3.jpg" alt="Ankush portrait 3">
+              </div>
+              <div class="ankush-photo-card">
+                <img src="assets/Ank4.jpg" alt="Ankush portrait 4">
+              </div>
+              <div class="ankush-photo-card">
+                <img src="assets/Ank5.jpg" alt="Ankush portrait 5">
+              </div>
+            </div>
+
+            <!-- Three Smaller Portraits -->
+            <div class="ankush-bottom-photos">
+              <div class="ankush-photo-card">
+                <img src="assets/Ank6.jpg" alt="Ankush portrait 6">
+              </div>
+              <div class="ankush-photo-card">
+                <img src="assets/Ank7.jpg" alt="Ankush portrait 7">
+              </div>
+              <div class="ankush-photo-card">
+                <img src="assets/Ank8.jpg" alt="Ankush portrait 8">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- =============================================================== -->
+    <!-- SECTION 2: PHOTO SCRAPBOOK (EXACTLY 8 PHOTO SLOTS) -->
+    <!-- =============================================================== -->
+    <section id="scrapbook" class="section scrapbook-section">
+      <div class="section-container">
+
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">Captured Moments & Timeless Frames</span>
+          <h2 class="section-title">The Memory Gallery</h2>
+          <div class="vintage-separator"><span class="line"></span><span>⚜</span><span class="line"></span></div>
+          <p class="section-description">
+            Eight chapters of laughter, candid moments, and milestones. Click any frame to view the photograph in full
+            detail.
+          </p>
+        </div>
+
+        <!-- 8 Photo Slots Grid -->
+        <div class="scrapbook-grid" id="scrapbookGrid">
+
+          <!-- Photo Slot 1 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="0">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(0)" role="button" tabindex="0"
+              aria-label="View Photo 1 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo1.jpg" alt="Memory Photo 1 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 1)">
+                <div class="fallback-card" id="fallback-photo-1" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 1 Slot</div>
+                  <div class="fallback-path">assets/photo1.jpg</div>
+                  <div class="fallback-tip">Place your photo here</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">Where Chunchana gave us our first picture, and time began writing our
+                  story. 🎞️❤️</span>
+                <span class="caption-num">I / VIII</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Slot 2 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="1">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(1)" role="button" tabindex="0"
+              aria-label="View Photo 2 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo2.jpg" alt="Memory Photo 2 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 2)">
+                <div class="fallback-card" id="fallback-photo-2" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 2 Slot</div>
+                  <div class="fallback-path">assets/photo2.jpg</div>
+                  <div class="fallback-tip">Place your photo here</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">One birthday, one beginning, and a whole year of memories later —
+                  still counting. 🎂🫶</span>
+                <span class="caption-num">II / VIII</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Slot 3 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="2">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(2)" role="button" tabindex="0"
+              aria-label="View Photo 3 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo3.jpg" alt="Memory Photo 3 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 3)">
+                <div class="fallback-card" id="fallback-photo-3" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 3 Slot</div>
+                  <div class="fallback-path">assets/photo3.jpg</div>
+                  <div class="fallback-tip">Place your photo here</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">A birthday, endless laughter, and a day worth keeping forever.
+                  🧸</span>
+                <span class="caption-num">III / VIII</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Slot 4 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="3">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(3)" role="button" tabindex="0"
+              aria-label="View Photo 4 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo4.jpg" alt="Memory Photo 4 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 4)">
+                <div class="fallback-card" id="fallback-photo-4" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 4 Slot</div>
+                  <div class="fallback-path">assets/photo4.jpg</div>
+                  <div class="fallback-tip">Place your photo here</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">Some nights build projects; this one built a bond stronger than words.
+                  ✨</span>
+                <span class="caption-num">IV / VIII</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Slot 5 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="4">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(4)" role="button" tabindex="0"
+              aria-label="View Photo 5 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo5.jpg" alt="Memory Photo 5 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 5)">
+                <div class="fallback-card" id="fallback-photo-5" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 5 Slot</div>
+                  <div class="fallback-path">assets/photo5.jpg</div>
+                  <div class="fallback-tip">Place your photo here</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">Two journeys home, one shared road, and conversations that made the
+                  distance shorter. 🚌</span>
+                <span class="caption-num">V / VIII</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Slot 6 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="5">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(5)" role="button" tabindex="0"
+              aria-label="View Photo 6 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo6.jpg" alt="Memory Photo 6 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 6)">
+                <div class="fallback-card" id="fallback-photo-6" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 6 Slot</div>
+                  <div class="fallback-path">assets/photo6.jpg</div>
+                  <div class="fallback-tip">Place your photo here</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">No occasion, no plans — just another ordinary day that became a
+                  memory. 🐻</span>
+                <span class="caption-num">VI / VIII</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Slot 7 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="6">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(6)" role="button" tabindex="0"
+              aria-label="View Photo 7 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo7.jpg" alt="Memory Photo 7 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 7)">
+                <div class="fallback-card" id="fallback-photo-7" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 7 Slot</div>
+                  <div class="fallback-path">assets/photo7.jpg</div>
+                  <div class="fallback-tip">Place your photo here</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">Different branches, separate dance floors, but one unforgettable
+                  Chunchana rhythm. 💃✨</span>
+                <span class="caption-num">VII / VIII</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Slot 8 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="7">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(7)" role="button" tabindex="0"
+              aria-label="View Photo 8 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo8.jpg" alt="Memory Photo 8 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 8)">
+                <div class="fallback-card" id="fallback-photo-8" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 8 Slot</div>
+                  <div class="fallback-path">assets/photo8.jpg</div>
+                  <div class="fallback-tip">Place your photo here</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">A little shopping, a lot of excitement, and fest memories waiting to
+                  happen. 🛍️🎀</span>
+                <span class="caption-num">VIII / VIII</span>
+              </div>
+            </div>
+          </article>
+          <!-- Photo Slot 9 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="8">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(8)" role="button" tabindex="0"
+              aria-label="View Photo 9 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo9.jpg" alt="Memory Photo 9 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 9)">
+                <div class="fallback-card" id="fallback-photo-9" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 9 Slot</div>
+                  <div class="fallback-path">assets/photo9.jpg</div>
+                  <div class="fallback-tip">Place your photo here</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">Dressed for the celebration, unknowingly creating another favourite
+                  memory. 🌸✨</span>
+                <span class="caption-num">IX / XII</span>
+              </div>
+            </div>
+          </article>
+          <!-- Photo Slot 10 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="9">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(9)" role="button" tabindex="0"
+              aria-label="View Photo 10 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo10.jpg" alt="Memory Photo 10 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 10)">
+                <div class="fallback-card" id="fallback-photo-10" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 10 Slot</div>
+                  <div class="fallback-path">assets/photo10.jpg</div>
+                  <div class="fallback-tip">Place your photo here</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">The same celebration, a different moment, and another reason to smile.
+                  🦋</span>
+                <span class="caption-num">X / XII</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Slot 11 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="10">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(10)" role="button" tabindex="0"
+              aria-label="View Photo 11 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo11.jpg" alt="Memory Photo 11 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 11)">
+                <div class="fallback-card" id="fallback-photo-11" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 11 Slot</div>
+                  <div class="fallback-path">assets/photo11.jpg</div>
+                  <div class="fallback-tip">A future memory awaits</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">The fest was over, but the memory of this day stayed with us.
+                  🌙❤️</span>
+                <span class="caption-num">XI / XII</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photo Slot 12 -->
+          <article class="polaroid-card reveal-on-scroll" data-index="11">
+            <div class="tape-strip"></div>
+            <div class="photo-frame-inner" onclick="openLightbox(11)" role="button" tabindex="0"
+              aria-label="View Photo 12 in full view">
+              <div class="img-wrapper">
+                <img src="assets/photo12.jpg" alt="Memory Photo 12 with Ankush" class="gallery-img"
+                  onerror="handleImageFallback(this, 12)">
+                <div class="fallback-card" id="fallback-photo-12" style="display: none;">
+                  <div class="fallback-icon">📷</div>
+                  <div class="fallback-title">Photo 12 Slot</div>
+                  <div class="fallback-path">assets/photo12.jpg</div>
+                  <div class="fallback-tip">Our next chapter awaits</div>
+                </div>
+              </div>
+              <div class="photo-caption">
+                <span class="caption-handwritten">No destination planned, no reason needed — just us making life a
+                  little less ordinary. 🌷🫶</span>
+                <span class="caption-num">XII / XII</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="photoLightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-label="Photo Preview Lightbox"
+      style="display: none;">
+      <div class="lightbox-overlay" onclick="closeLightbox()"></div>
+      <div class="lightbox-dialog">
+        <button class="lightbox-btn btn-close" onclick="closeLightbox()" aria-label="Close Lightbox">✕</button>
+        <button class="lightbox-btn btn-prev" onclick="prevLightbox()" aria-label="Previous Photo">❮</button>
+        <div class="lightbox-main-content">
+          <div class="lightbox-image-holder" id="lightboxHolder">
+            <!-- Dynamic Content Injected by JS -->
+          </div>
+          <div class="lightbox-caption-bar" id="lightboxCaption">
+            <span id="lbCaptionText"></span>
+            <span id="lbCaptionCount"></span>
+          </div>
+        </div>
+        <button class="lightbox-btn btn-next" onclick="nextLightbox()" aria-label="Next Photo">❯</button>
+      </div>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- SECTION 3: VIDEO GALLERY (EXACTLY 9 VIDEO SLOTS) -->
+    <!-- =============================================================== -->
+    <section id="cinema" class="section cinema-section">
+      <div class="section-container">
+
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">Reels of Laughter & Action</span>
+          <h2 class="section-title">The Cinema Archive</h2>
+          <div class="vintage-separator"><span class="line"></span><span>🎞</span><span class="line"></span></div>
+          <p class="section-description">
+            Nine motion reels. Playing any video automatically pauses the music for uninterrupted listening.
+          </p>
+        </div>
+
+        <!-- 9 Video Slots Grid -->
+        <div class="video-grid" id="videoGrid">
+
+          <!-- Video Slot 1 -->
+          <div class="vintage-video-card reveal-on-scroll">
+            <div class="video-card-header">
+              <span class="film-reel-icon">❤️</span>
+            </div>
+
+            <div class="video-viewport">
+              <video class="gallery-video" controls preload="metadata" playsinline
+                onerror="handleVideoFallback(this, 1)">
+                <source src="assets/video1.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback-card" id="fallback-video-1" style="display: none;">
+                <div class="fallback-icon">🎥</div>
+                <h4>Video 1 Slot</h4>
+                <p>File: <code>assets/video1.mp4</code></p>
+                <span>Add your video clip to the assets folder</span>
+              </div>
+            </div>
+            <div class="video-footer">
+              <p class="video-title">Birthday Mischief — Annoying Each Other Was the Plan! 🎂😆</p>
+            </div>
+          </div>
+
+          <!-- Video Slot 2 -->
+          <div class="vintage-video-card reveal-on-scroll">
+            <div class="video-card-header">
+              <span class="film-reel-icon">❤️❤️</span>
+            </div>
+            <div class="video-viewport">
+              <video class="gallery-video" controls preload="metadata" playsinline
+                onerror="handleVideoFallback(this, 2)">
+                <source src="assets/video2.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback-card" id="fallback-video-2" style="display: none;">
+                <div class="fallback-icon">🎥</div>
+                <h4>Video 2 Slot</h4>
+                <p>File: <code>assets/video2.mp4</code></p>
+                <span>Add your video clip to the assets folder</span>
+              </div>
+            </div>
+            <div class="video-footer">
+              <p class="video-title">Library? What Library? We Were Busy Teasing Each Other! 📚😁</p>
+            </div>
+          </div>
+
+          <!-- Video Slot 3 -->
+          <div class="vintage-video-card reveal-on-scroll">
+            <div class="video-card-header">
+              <span class="film-reel-icon">❤️❤️❤️</span>
+            </div>
+            <div class="video-viewport">
+              <video class="gallery-video" controls preload="metadata" playsinline
+                onerror="handleVideoFallback(this, 3)">
+                <source src="assets/video3.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback-card" id="fallback-video-3" style="display: none;">
+                <div class="fallback-icon">🎥</div>
+                <h4>Video 3 Slot</h4>
+                <p>File: <code>assets/video3.mp4</code></p>
+                <span>Add your video clip to the assets folder</span>
+              </div>
+            </div>
+            <div class="video-footer">
+              <p class="video-title">The Great Ice Cream Heist — He Stole My Ice Cream! 🍦😂</p>
+            </div>
+          </div>
+
+          <!-- Video Slot 4 -->
+          <div class="vintage-video-card reveal-on-scroll">
+            <div class="video-card-header">
+              <span class="film-reel-icon">❤️❤️❤️❤️</span>
+            </div>
+            <div class="video-viewport">
+              <video class="gallery-video" controls preload="metadata" playsinline
+                onerror="handleVideoFallback(this, 4)">
+                <source src="assets/video4.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback-card" id="fallback-video-4" style="display: none;">
+                <div class="fallback-icon">🎥</div>
+                <h4>Video 4 Slot</h4>
+                <p>File: <code>assets/video4.mp4</code></p>
+                <span>Add your video clip to the assets folder</span>
+              </div>
+            </div>
+            <div class="video-footer">
+              <p class="video-title">The Ride Home — His Favourite Hobby Was Annoying Me! 🛺😅</p>
+            </div>
+          </div>
+
+          <!-- Video Slot 5 -->
+          <div class="vintage-video-card reveal-on-scroll">
+            <div class="video-card-header">
+              <span class="film-reel-icon">❤️❤️❤️❤️❤️</span>
+            </div>
+            <div class="video-viewport">
+              <video class="gallery-video" controls preload="metadata" playsinline
+                onerror="handleVideoFallback(this, 5)">
+                <source src="assets/video5.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback-card" id="fallback-video-5" style="display: none;">
+                <div class="fallback-icon">🎥</div>
+                <h4>Video 5 Slot</h4>
+                <p>File: <code>assets/video5.mp4</code></p>
+                <span>Add your video clip to the assets folder</span>
+              </div>
+            </div>
+            <div class="video-footer">
+              <p class="video-title">Crazy Bus Rides & Unforgettable Memories! 🚌🤪</p>
+            </div>
+          </div>
+
+          <!-- Video Slot 6 -->
+          <div class="vintage-video-card reveal-on-scroll">
+            <div class="video-card-header">
+              <span class="film-reel-icon">❤️❤️❤️❤️❤️❤️</span>
+            </div>
+            <div class="video-viewport">
+              <video class="gallery-video" controls preload="metadata" playsinline
+                onerror="handleVideoFallback(this, 6)">
+                <source src="assets/video6.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback-card" id="fallback-video-6" style="display: none;">
+                <div class="fallback-icon">🎥</div>
+                <h4>Video 6 Slot</h4>
+                <p>File: <code>assets/video6.mp4</code></p>
+                <span>Add your video clip to the assets folder</span>
+              </div>
+            </div>
+            <div class="video-footer">
+              <p class="video-title">College Madness — Two Troublemakers, One Crazy Day! 😂❤️</p>
+            </div>
+          </div>
+
+          <!-- Video Slot 7 -->
+          <div class="vintage-video-card reveal-on-scroll">
+            <div class="video-card-header">
+              <span class="film-reel-icon">❤️❤️❤️❤️❤️❤️❤️</span>
+            </div>
+            <div class="video-viewport">
+              <video class="gallery-video" controls preload="metadata" playsinline
+                onerror="handleVideoFallback(this, 7)">
+                <source src="assets/video7.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback-card" id="fallback-video-7" style="display: none;">
+                <div class="fallback-icon">🎥</div>
+                <h4>Video 7 Slot</h4>
+                <p>File: <code>assets/video7.mp4</code></p>
+                <span>Add your video clip to the assets folder</span>
+              </div>
+            </div>
+            <div class="video-footer">
+              <p class="video-title">Same Thought, Same Time — A Chunchana Surprise! ✨😁</p>
+            </div>
+          </div>
+
+          <!-- Video Slot 8 -->
+          <div class="vintage-video-card reveal-on-scroll">
+            <div class="video-card-header">
+              <span class="film-reel-icon">❤️❤️❤️❤️❤️❤️❤️❤️</span>
+            </div>
+            <div class="video-viewport">
+              <video class="gallery-video" controls preload="metadata" playsinline
+                onerror="handleVideoFallback(this, 8)">
+                <source src="assets/video8.mp4" type="video/mp4">
+              </video>
+              <div class="video-fallback-card" id="fallback-video-8" style="display: none;">
+                <div class="fallback-icon">🎥</div>
+                <h4>Video 8 Slot</h4>
+                <p>File: <code>assets/video8.mp4</code></p>
+                <span>Add your video clip to the assets folder</span>
+              </div>
+            </div>
+            <div class="video-footer">
+              <p class="video-title">A Random Plan, An Unexpected Outing & Another Beautiful Memory! 🥰🌸</p>
+            </div>
+          </div>
+
+          <!-- Video Slot 9 -->
+          <div class="vintage-video-card reveal-on-scroll">
+            <div class="video-card-header">
+              <span class="film-reel-icon">❤️❤️❤️❤️❤️❤️❤️❤️❤️</span>
+            </div>
+            <div class="video-viewport">
+              <video class="gallery-video" controls preload="metadata" playsinline
+                onerror="handleVideoFallback(this, 9)">
+                <source src="assets/video9.mp4" type="video/mp4" onerror="handleVideoFallback(this.parentElement, 9)">
+              </video>
+              <div class="video-fallback-card" id="fallback-video-9" style="display: none;">
+                <div class="fallback-icon">🎥</div>
+                <h4>Video 9 Slot</h4>
+                <p>File: <code>assets/video9.mp4</code></p>
+                <span>Add your video clip to the assets folder</span>
+              </div>
+            </div>
+            <div class="video-footer">
+              <p class="video-title">Our First College-Uniform Memory — A Little Moment to Remember! 🎓❤️</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- SECTION 4: BEKARAR VINYL LOUNGE (DEDICATED AUDIO PLAYER) -->
+    <!-- =============================================================== -->
+    <section id="bekarar" class="section vinyl-section">
+      <div class="section-container">
+
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">Special Soundtrack Selection</span>
+          <h2 class="section-title">For the Song You Love — Bekarar</h2>
+          <div class="vintage-separator"><span class="line"></span><span>🎵</span><span class="line"></span></div>
+          <p class="section-description">
+            A special tribute to Ankush’s favorite melody. Starting Bekarar seamlessly pauses background ambient music.
+          </p>
+        </div>
+
+        <div class="vinyl-player-card reveal-on-scroll" id="vinylPlayerCard">
+
+          <div class="vinyl-display-deck">
+            <!-- Vintage Vinyl Record with Grooves -->
+            <div class="vinyl-wrapper">
+              <div class="vinyl-disc" id="vinylDisc">
+                <div class="vinyl-groove groove-1"></div>
+                <div class="vinyl-groove groove-2"></div>
+                <div class="vinyl-groove groove-3"></div>
+                <div class="vinyl-center-label">
+                  <div class="label-gold-ring">
+                    <span class="label-song-title">BEKARAR</span>
+                    <span class="label-artist">Special Edition</span>
+                    <span class="label-decor">✦ 33 RPM ✦</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Turntable Tonearm -->
+              <div class="turntable-tonearm" id="turntableTonearm">
+                <div class="tonearm-base"></div>
+                <div class="tonearm-rod"></div>
+                <div class="tonearm-head"></div>
+              </div>
+            </div>
+
+            <!-- Player Controls and Track Details -->
+            <div class="vinyl-controls-panel">
+              <div class="track-info">
+                <div class="track-badge">FAVORITE TRACK</div>
+                <h3 class="track-name">Bekarar</h3>
+                <p class="track-sub">Dedicated to Ankush Gowda</p>
+                <div class="track-note">
+                  “Some melodies don’t just carry sound; they hold memories, emotions, and chapters of life.”
+                </div>
+              </div>
+
+              <!-- Time & Progress Bar -->
+              <div class="player-progress-area">
+                <div class="time-display">
+                  <span id="bekararCurrentTime">0:00</span>
+                  <span id="bekararTotalTime">0:00</span>
+                </div>
+                <div class="progress-bar-container" id="bekararProgressContainer" role="slider"
+                  aria-label="Song timeline progress" aria-valuenow="0" tabindex="0">
+                  <div class="progress-fill" id="bekararProgressFill"></div>
+                </div>
+              </div>
+
+              <!-- Action Controls -->
+              <div class="vinyl-action-buttons">
+                <button id="bekararPlayBtn" class="btn-vinyl-primary" aria-label="Play Bekarar">
+                  <span id="bekararPlayIcon">▶</span>
+                  <span id="bekararPlayText">Play Bekarar</span>
+                </button>
+                <button id="bekararStopBtn" class="btn-vinyl-secondary" aria-label="Stop Bekarar">
+                  <span>◼ Stop</span>
+                </button>
+              </div>
+
+              <!-- Volume Slider -->
+              <div class="vinyl-volume-control">
+                <span class="vol-icon">🔉</span>
+                <input type="range" id="bekararVolumeSlider" min="0" max="1" step="0.05" value="0.85"
+                  aria-label="Bekarar Volume Slider">
+                <span class="vol-icon">🔊</span>
+              </div>
+
+              <!-- Friendly Missing File Message -->
+              <div id="bekararMissingMsg" class="audio-missing-banner" style="display: none;">
+                <span class="info-icon">ℹ️</span>
+                <span>To hear Bekarar, place <code>assets/bekarar.mp3</code> into your assets folder.</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- SECTION 5: ORIGINAL FRIENDSHIP POETRY -->
+    <!-- =============================================================== -->
+    <section id="poetry" class="section poetry-section">
+      <div class="section-container">
+
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">Verses Written From The Heart</span>
+          <h2 class="section-title">For the Soul That Makes Ordinary Days Special</h2>
+          <div class="vintage-separator"><span class="line"></span><span>✒️</span><span class="line"></span></div>
+          <p class="section-description">
+            Reflections on unexpected encounters, quiet understandings, and the rare gift of genuine camaraderie.
+          </p>
+        </div>
+
+        <div class="poetry-parchment-grid">
+
+          <!-- Stanza 1 -->
+          <article class="parchment-card reveal-on-scroll">
+            <div class="card-gilded-frame">
+              <span class="stanza-roman">I. The Unplanned Chapter</span>
+              <p class="poetry-verse">
+                We did not script the date we met,<br>
+                Nor plan how deep the roots would grow;<br>
+                Yet stranger faces soon become<br>
+                The truest friends we come to know.<br>
+                In crowded halls and passing days,<br>
+                A spark of trust began to shine,<br>
+                Turning the quiet, common hours<br>
+                Into a memory divine.
+              </p>
+            </div>
+          </article>
+
+          <!-- Stanza 2 -->
+          <article class="parchment-card reveal-on-scroll">
+            <div class="card-gilded-frame">
+              <span class="stanza-roman">II. The Weight of Understanding</span>
+              <p class="poetry-verse">
+                Not every bond requires a speech,<br>
+                Nor endless words to prove what’s true;<br>
+                The rarest comfort life can grant<br>
+                Is someone who understands you.<br>
+                Across the stress, the grind, the rush,<br>
+                Through hackathons and midnight air,<br>
+                A simple glance, an easy laugh,<br>
+                Reminds me that a friend is there.
+              </p>
+            </div>
+          </article>
+
+          <!-- Stanza 3 -->
+          <article class="parchment-card reveal-on-scroll">
+            <div class="card-gilded-frame">
+              <span class="stanza-roman">III. The Ordinary Made Rare</span>
+              <p class="poetry-verse">
+                A simple cup of coffee shared,<br>
+                A table in our favorite spot,<br>
+                Are things that others might overlook,<br>
+                Yet hold the warmth that can’t be bought.<br>
+                For life is made of little things—<br>
+                Unfiltered smiles and honest grit,<br>
+                And every story we create<br>
+                Is richer with your spirit in it.
+              </p>
+            </div>
+          </article>
+
+          <!-- Stanza 4 -->
+          <article class="parchment-card reveal-on-scroll">
+            <div class="card-gilded-frame">
+              <span class="stanza-roman">IV. Courage for the Horizon</span>
+              <p class="poetry-verse">
+                As years unfold their golden leaves<br>
+                And birthdays turn a brand-new page,<br>
+                May you stay anchored in your strength,<br>
+                With wisdom far beyond your age.<br>
+                Never forget the soul you are,<br>
+                Through every peak and winding trail—<br>
+                A heart of gold, a steadfast mind,<br>
+                Whose brightest dreams will soon prevail.
+              </p>
+            </div>
+          </article>
+
+          <!-- Stanza 5 -->
+          <article class="parchment-card reveal-on-scroll">
+            <div class="card-gilded-frame">
+              <span class="stanza-roman">V. The Language of Friendship</span>
+              <p class="poetry-verse">
+                Some bonds need no grand declaration,<br>
+                No perfect words or explanation.<br>
+                A shared smile, a familiar view,<br>
+                And ordinary days made bright by you.<br>
+                Through every change, wherever we go,<br>
+                Some friendships become the roots that grow.
+              </p>
+            </div>
+          </article>
+
+          <!-- Stanza 6 -->
+          <article class="parchment-card reveal-on-scroll">
+            <div class="card-gilded-frame">
+              <span class="stanza-roman">VI. Pages Yet Unwritten</span>
+              <p class="poetry-verse">
+                Another year, another page,<br>
+                New dreams to chase, a wider stage.<br>
+                May courage guide the paths you choose,<br>
+                And may you never fear to lose.<br>
+                For every chapter still to start,<br>
+                Keep wonder in your mind and kindness in your heart.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- SECTION 6: PERSONAL LETTER (INTERACTIVE SEALED ENVELOPE) -->
+    <!-- =============================================================== -->
+    <section id="letter" class="section letter-section">
+      <div class="section-container">
+
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">Private Words & Reflections</span>
+          <h2 class="section-title">A Letter I Couldn't Say Out Loud</h2>
+          <div class="vintage-separator"><span class="line"></span><span>✉</span><span class="line"></span></div>
+          <p class="section-description">
+            Click the wax seal on the vintage envelope to unfold a personal message written just for you.
+          </p>
+        </div>
+
+        <div class="envelope-interactive-area reveal-on-scroll">
+
+          <!-- Interactive Vintage Envelope -->
+          <div class="vintage-envelope" id="vintageEnvelope" onclick="toggleLetter()" role="button" tabindex="0"
+            aria-label="Open personal letter envelope">
+
+            <div class="envelope-back"></div>
+
+            <!-- Letter Scroll inside -->
+            <div class="envelope-letter" id="envelopeLetter">
+              <div class="letter-paper">
+                <div class="letter-header">
+                  <span class="letter-date">December 6</span>
+                  <span class="letter-salutation">Dear Ankuuu,</span>
+                </div>
+
+                <div class="letter-body">
+                  <p>
+                    Happy Birthday! As December 6 arrives once again, I wanted to take a quiet moment to write something
+                    that often gets left unspoken in our daily banter and busy routines.
+                  </p>
+                  <p>
+                    Friendship isn't about how long you've known someone, but about the people who walk into your life,
+                    say <em>“I'm here for you,”</em> and genuinely prove it. From our first meeting on that September
+                    day to late-night hackathon sprints, countless coffee runs at Aroma, and all the spontaneous
+                    philosophical discussions—every single moment has been a testament to how awesome it is to have you
+                    as a best friend.
+                  </p>
+                  <p>
+                    You have an incredible mind, a patient heart, and a distinct authenticity that stands out everywhere
+                    you go. Whenever things get chaotic or demanding, you bring a steady perspective, sensible calm, and
+                    that trademark wit that turns stress into genuine laughter.
+                  </p>
+                  <p>
+                    As you celebrate this new year of your journey, my only wish for you is that you always stay true to
+                    who you are. Keep chasing your goals with that quiet determination, embrace every adventure that
+                    comes your way, and never doubt how much potential you carry within you.
+                  </p>
+                  <p>
+                    Thank you for being such a dependable confidant, an unmatched teammate, and someone I can always
+                    count on. Here’s to celebrating another year of your existence, building more milestones, and
+                    sharing endless laughs along the way.
+                  </p>
+                </div>
+
+                <div class="letter-signoff">
+                  <p class="signoff-closing">With immense respect, heartfelt wishes & lifelong madness,</p>
+                  <p class="signoff-name">Always your kuchu puchu ✦</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Envelope Front & Flap -->
+            <div class="envelope-front"></div>
+            <div class="envelope-flap" id="envelopeFlap"></div>
+
+            <!-- Wax Seal Button -->
+            <div class="wax-seal" id="waxSeal">
+              <span class="seal-initial">A</span>
+              <span class="seal-tooltip">Click to Open</span>
+            </div>
+
+          </div>
+
+          <!-- Letter Open / Close Instruction -->
+          <div class="envelope-instruction">
+            <button id="toggleLetterBtn" class="btn-wax-open" onclick="toggleLetter()">
+              <span id="letterToggleLabel">Tap Wax Seal to Open Letter</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- SECTION 7: FRIENDSHIP QUIZ (EXACTLY 5 QUESTIONS) -->
+    <!-- =============================================================== -->
+    <section id="quiz" class="section quiz-section">
+      <div class="section-container">
+
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">The Friendship Chronicles</span>
+          <h2 class="section-title">The Memory Test</h2>
+          <div class="vintage-separator"><span class="line"></span><span>📜</span><span class="line"></span></div>
+          <p class="section-description">
+            Five classic questions to see how well you remember the milestones of our story.
+          </p>
+        </div>
+
+        <div class="quiz-container reveal-on-scroll" id="quizContainer">
+
+          <!-- Quiz Progress Indicator -->
+          <div class="quiz-progress-bar">
+            <div class="quiz-step-info">
+              <span id="quizStepText">Question 1 of 5</span>
+              <span id="quizScoreLive">Score: 0 / 5</span>
+            </div>
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quizProgressFill" style="width: 20%;"></div>
+            </div>
+          </div>
+
+          <!-- Active Question Card -->
+          <div class="quiz-card" id="quizCard">
+            <div class="quiz-card-ornament">✦ ✦ ✦</div>
+            <h3 class="quiz-question-title" id="quizQuestionText">Loading Question...</h3>
+
+            <!-- 4 Options Grid -->
+            <div class="quiz-options-grid" id="quizOptionsGrid">
+              <!-- Dynamically populated by script.js -->
+            </div>
+
+            <!-- Instant Answer Feedback Message -->
+            <div class="quiz-feedback-box" id="quizFeedbackBox" style="display: none;">
+              <span class="feedback-icon" id="feedbackIcon"></span>
+              <span class="feedback-text" id="feedbackText"></span>
+            </div>
+
+            <!-- Next Question / Result Button -->
+            <div class="quiz-action-bar">
+              <button id="quizNextBtn" class="btn-vintage-gold" style="display: none;" onclick="nextQuestion()">
+                <span>Next Question ❯</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Final Score & Celebration Results Screen -->
+          <div class="quiz-results-card" id="quizResultsCard" style="display: none;">
+            <div class="results-crest">🏆</div>
+            <h3 class="results-heading">Quiz Completed!</h3>
+
+            <div class="score-badge-circle">
+              <span class="score-number" id="finalScoreNumber">5</span>
+              <span class="score-total">/ 5</span>
+            </div>
+
+            <p class="results-rating" id="finalRatingTitle">Certified Best Friend Status!</p>
+            <p class="results-message" id="finalScoreMessage">
+              You remembered every single detail! True friendship in every sense, Ankuuu!
+            </p>
+
+            <div class="results-actions">
+              <button class="btn-vintage-gold" onclick="restartQuiz()">
+                <span>Try Again ↺</span>
+              </button>
+              <a href="#surprise" class="btn-vintage-outline">
+                <span>View Final Surprise ✦</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- SECTION 8: FINAL BIRTHDAY SURPRISE -->
+    <!-- =============================================================== -->
+    <section id="surprise" class="section surprise-section">
+      <div class="section-container">
+
+        <div class="surprise-grand-box reveal-on-scroll" id="surpriseGrandBox">
+          <div class="surprise-gilded-border">
+
+            <div class="surprise-header-badge">
+              <span class="badge-sparkle">✦ ✦ ✦</span>
+              <span class="badge-title">THE FINAL WISH</span>
+              <span class="badge-sparkle">✦ ✦ ✦</span>
+            </div>
+
+            <h2 class="surprise-main-title">Happy Birthday, <span class="gold-gradient-text">Ankuuu!</span></h2>
+
+            <div class="vintage-separator"><span class="line"></span><span>👑</span><span class="line"></span></div>
+
+            <!-- Exact message requested in prompt -->
+            <div class="surprise-message-body">
+              <p class="surprise-lead">
+                Some people become part of our story without even realizing how important they will become.
+              </p>
+              <p>
+                Thank you for the memories, the laughter, the ordinary moments that somehow become special, and the
+                friendship that makes life a little more meaningful.
+              </p>
+              <p>
+                Keep growing, keep dreaming, and never lose the beautiful person you are.
+              </p>
+              <p>
+                May the coming year bring you courage for your dreams, peace for your heart, and countless reasons to
+                smile.
+              </p>
+              <div class="surprise-signature">
+                <span class="sign-note">With lots of friendship, memories, and a little madness —</span>
+                <span class="sign-author">always your kuchu puchu.</span>
+              </div>
+            </div>
+
+            <div class="surprise-actions">
+              <button id="triggerConfettiBtn" class="btn-vintage-gold" onclick="launchCelebrationConfetti()">
+                <span>Celebrate with Golden Sparkles ✦</span>
+              </button>
+              <button id="replaySurpriseBtn" class="btn-vintage-outline" onclick="replaySurprise()">
+                <span>Replay Your Surprise ↺</span>
+              </button>
+            </div>
+            <!-- THE MEMORY THAT STARTED IT ALL -->
+            <div class="friendship-reveal" id="friendshipReveal">
+
+              <p class="friendship-intro">
+                Before this story ends… let's go back to where it all began. ❤️
+              </p>
+
+              <div class="friendship-countdown" id="friendshipCountdown">
+                <span id="countdownNumber">6</span>
+              </div>
+
+              <div class="friendship-memory" id="friendshipMemory" hidden>
+
+                <h2 class="friendship-title">And Then, There Were Three… ❤️</h2>
+
+                <div class="friendship-photo-frame">
+                  <img src="assets/we3.jpg" alt="The three of us — the beginning of our friendship">
+                </div>
+
+                <div class="friendship-message">
+                  <p>
+                    Every beautiful story has a beginning, and ours began with someone who might never have imagined how
+                    much she would bring into our lives. 🥹
+                  </p>
+
+                  <p>
+                    Shreya, you were the connection that brought two people together, two strangers who eventually
+                    became best friends. 🫶
+                  </p>
+
+                  <p>
+                    If you hadn't been there, perhaps this friendship, these countless memories, these silly moments and
+                    all these stories would never have existed. ❤️
+                  </p>
+
+                  <p class="friendship-highlight">
+                    Some people become memories. Some people become the reason those memories happen. ✨
+                  </p>
+
+                  <h3>And you, Shreya, were our beginning. ❤️</h3>
+
+                  <p class="friendship-ending">
+                    This was never just a story of two best friends. It was a story that began because of you. 🥹💗
+                  </p>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================= -->
+  <!-- FOOTER -->
+  <!-- ================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-crest">✦ ⚜ ✦</div>
+      <p class="footer-quote">“True friendship is a quiet harbor where the soul is always understood.”</p>
+      <p class="footer-credits">
+        Crafted with deep gratitude for <strong>Ankush Gowda</strong> on <strong>December 6</strong>.
+      </p>
+      <div class="footer-nav">
+        <a href="#hero">Top</a> ·
+        <a href="#countdown">Countdown</a> ·
+        <a href="#scrapbook">Scrapbook</a> ·
+        <a href="#cinema">Cinema</a> ·
+        <a href="#bekarar">Bekarar</a> ·
+        <a href="#letter">Letter</a> ·
+        <a href="#quiz">Quiz</a> ·
+        <a href="#surprise">Surprise</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
